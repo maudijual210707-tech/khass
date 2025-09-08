@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuliner & Tempat Khas Aceh</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    /* Reset */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e2f0f1 0%, #d9e7e9 100%);
+      color: #222;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-top: 80px;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #045d56;
+      color: #fff;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      padding: 1.2rem 2rem;
+      text-align: center;
+      z-index: 1000;
+      user-select: none;
+    }
+    header h1 {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1.9rem;
+      letter-spacing: 1.3px;
+    }
+    header p {
+      margin: 6px 0 0;
+      font-weight: 400;
+      font-size: 1rem;
+      opacity: 0.9;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto 3rem;
+      padding: 1rem 2rem 2rem;
+    }
+    section {
+      margin-bottom: 3.5rem;
+    }
+    h2 {
+      color: #02675b;
+      font-weight: 600;
+      font-size: 1.8rem;
+      border-bottom: 3px solid #02675b;
+      padding-bottom: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+      gap: 1.6rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(2,103,91,0.15);
+      padding: 1.2rem 1.5rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: default;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 22px rgba(2,103,91,0.3);
+    }
+    .card h3 {
+      margin: 0 0 0.7rem;
+      font-weight: 600;
+      font-size: 1.3rem;
+      color: #014d45;
+      user-select: text;
+    }
+    .card p {
+      flex-grow: 1;
+      font-size: 0.95rem;
+      color: #444;
+      user-select: text;
+      margin-bottom: 1rem;
+      min-height: 52px;
+    }
+
+    /* Rating */
+    .rating {
+      display: flex;
+      gap: 6px;
+      user-select: none;
+    }
+    .star {
+      width: 28px;
+      height: 28px;
+      fill: #ccc;
+      transition: fill 0.25s ease;
+      cursor: pointer;
+    }
+    .star.filled {
+      fill: #f4b400;
+      filter: drop-shadow(0 0 2px #d18a00);
+    }
+    .star:hover,
+    .star.hovered {
+      fill: #ffcc33;
+      filter: drop-shadow(0 0 4px #ffcc33);
+      transform: scale(1.15);
+      transition: fill 0.15s ease, transform 0.15s ease;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.2rem 1rem;
+      background: #045d56;
+      color: #e0e0e0;
+      font-weight: 400;
+      letter-spacing: 0.7px;
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      body {
+        padding-top: 70px;
+      }
+      header h1 {
+        font-size: 1.5rem;
+      }
+      main {
+        padding: 1rem;
+      }
+      .card p {
+        min-height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Kuliner & Tempat Khas Aceh</h1>
+  <p>Makanan, Minuman, Kue, dan Tempat Terbaik di Aceh</p>
+</header>
+
+<main>
+
+  <!-- Makanan -->
+  <section id="makanan">
+    <h2>Makanan Khas Aceh</h2>
+    <div class="grid">
+      <!-- 15 makanan -->
+      <div class="card">
+        <h3>Ayam Tangkap</h3>
+        <p>Ayam kampung goreng dengan rempah khas Aceh dan daun pandan.</p>
+        <div class="rating" data-item="Ayam Tangkap"></div>
+      </div>
+      <div class="card">
+        <h3>Mie Aceh</h3>
+        <p>Mie kuning pedas dengan daging sapi, kambing atau seafood.</p>
+        <div class="rating" data-item="Mie Aceh"></div>
+      </div>
+      <div class="card">
+        <h3>Kuah Pliek U</h3>
+        <p>Sayur kuah santan dari buah pliek u, khas Aceh.</p>
+        <div class="rating" data-item="Kuah Pliek U"></div>
+      </div>
+      <div class="card">
+        <h3>Sie Reuboh</h3>
+        <p>Gulai kambing dengan rempah-rempah khas Aceh.</p>
+        <div class="rating" data-item="Sie Reuboh"></div>
+      </div>
+      <div class="card">
+        <h3>Roti Canai</h3>
+        <p>Roti lapis tipis disajikan dengan kari daging atau ayam.</p>
+        <div class="rating" data-item="Roti Canai"></div>
+      </div>
+      <div class="card">
+        <h3>Asam Keueng</h3>
+        <p>Ikan asam pedas khas Aceh dengan bumbu rempah.</p>
+        <div class="rating" data-item="Asam Keueng"></div>
+      </div>
+      <div class="card">
+        <h3>Plah U</h3>
+        <p>Ikan kuah santan bercita rasa asam dan pedas.</p>
+        <div class="rating" data-item="Plah U"></div>
+      </div>
+      <div class="card">
+        <h3>Lawar</h3>
+        <p>Salad sayur dengan bumbu khas Aceh dan kelapa parut.</p>
+        <div class="rating" data-item="Lawar"></div>
+      </div>
+      <div class="card">
+        <h3>Meuseukat</h3>
+        <p>Kue basah manis, sering dijadikan oleh-oleh khas Aceh.</p>
+        <div class="rating" data-item="Meuseukat"></div>
+      </div>
+      <div class="card">
+        <h3>Keumamah</h3>
+        <p>Ikan asap khas Aceh dengan rasa gurih dan sedikit asin.</p>
+        <div class="rating" data-item="Keumamah"></div>
+      </div>
+      <div class="card">
+        <h3>Sie Kameng</h3>
+        <p>Gulai kambing dengan potongan nangka muda.</p>
+        <div class="rating" data-item="Sie Kameng"></div>
+      </div>
+      <div class="card">
+        <h3>Sei Ikan</h3>
+        <p>Ikan asap khas Aceh dengan rempah unik.</p>
+        <div class="rating" data-item="Sei Ikan"></div>
+      </div>
+      <div class="card">
+        <h3>Gulai Kambing</h3>
+        <p>Gulai daging kambing dengan rempah Aceh yang kaya rasa.</p>
+        <div class="rating" data-item="Gulai Kambing"></div>
+      </div>
+      <div class="card">
+        <h3>Martabak Aceh</h3>
+        <p>Martabak dengan isian daging sapi dan bumbu rempah khas.</p>
+        <div class="rating" data-item="Martabak Aceh"></div>
+      </div>
+      <div class="card">
+        <h3>Nasi Gurih Aceh</h3>
+        <p>Nasi gurih dengan lauk pauk tradisional Aceh.</p>
+        <div class="rating" data-item="Nasi Gurih Aceh"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Minuman -->
+  <section id="minuman">
+    <h2>Minuman Khas Aceh</h2>
+    <div class="grid">
+      <!-- 15 minuman -->
+      <div class="card">
+        <h3>Kopi Gayo</h3>
+        <p>Kopi hitam khas Aceh dari dataran tinggi Gayo.</p>
+        <div class="rating" data-item="Kopi Gayo"></div>
+      </div>
+      <div class="card">
+        <h3>Teh Tarik Aceh</h3>
+        <p>Teh manis dengan susu kental yang diaduk hingga berbusa.</p>
+        <div class="rating" data-item="Teh Tarik Aceh"></div>
+      </div>
+      <div class="card">
+        <h3>Jus Kedondong</h3>
+        <p>Minuman segar dari buah kedondong khas Aceh.</p>
+        <div class="rating" data-item="Jus Kedondong"></div>
+      </div>
+      <div class="card">
+        <h3>Es Timun Suri</h3>
+        <p>Es buah segar dengan timun suri dan sirup manis.</p>
+        <div class="rating" data-item="Es Timun Suri"></div>
+      </div>
+      <div class="card">
+        <h3>Es Durian</h3>
+        <p>Es dengan buah durian segar dan susu kental manis.</p>
+        <div class="rating" data-item="Es Durian"></div>
+      </div>
+      <div class="card">
+        <h3>Es Kelapa Muda</h3>
+        <p>Minuman segar dari air kelapa muda asli.</p>
+        <div class="rating" data-item="Es Kelapa Muda"></div>
+      </div>
+      <div class="card">
+        <h3>Es Cincau</h3>
+        <p>Minuman segar dengan cincau hitam dan gula merah.</p>
+        <div class="rating" data-item="Es Cincau"></div>
+      </div>
+      <div class="card">
+        <h3>Jus Mangga Aceh</h3>
+        <p>Jus mangga manis segar khas Aceh.</p>
+        <div class="rating" data-item="Jus Mangga Aceh"></div>
+      </div>
+      <div class="card">
+        <h3>Es Campur Aceh</h3>
+        <p>Campuran berbagai buah dan sirup khas Aceh.</p>
+        <div class="rating" data-item="Es Campur Aceh"></div>
+      </div>
+      <div class="card">
+        <h3>Teh Tarik Jahe</h3>
+        <p>Teh tarik hangat dengan jahe segar untuk kehangatan.</p>
+        <div class="rating" data-item="Teh Tarik Jahe"></div>
+      </div>
+      <div class="card">
+        <h3>Jus Nanas</h3>
+        <p>Jus nanas segar khas Aceh dengan rasa manis alami.</p>
+        <div class="rating" data-item="Jus Nanas"></div>
+      </div>
+      <div class="card">
+        <h3>Es Susu Jahe</h3>
+        <p>Es susu dengan campuran jahe yang menyehatkan.</p>
+        <div class="rating" data-item="Es Susu Jahe"></div>
+      </div>
+      <div class="card">
+        <h3>Es Tape Ketan</h3>
+        <p>Minuman manis dengan tape ketan khas Aceh.</p>
+        <div class="rating" data-item="Es Tape Ketan"></div>
+      </div>
+      <div class="card">
+        <h3>Jus Sirsak</h3>
+        <p>Jus buah sirsak segar dan menyehatkan.</p>
+        <div class="rating" data-item="Jus Sirsak"></div>
+      </div>
+      <div class="card">
+        <h3>Es Teh Manis</h3>
+        <p>Teh manis dingin yang menyegarkan.</p>
+        <div class="rating" data-item="Es Teh Manis"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kue -->
+  <section id="kue">
+    <h2>Kue Khas Aceh</h2>
+    <div class="grid">
+      <!-- 15 kue -->
+      <div class="card">
+        <h3>Meuseukat</h3>
+        <p>Kue basah manis khas Aceh yang sering dijadikan oleh-oleh.</p>
+        <div class="rating" data-item="Meuseukat"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Lapis</h3>
+        <p>Kue berlapis dengan warna-warni yang cantik dan lezat.</p>
+        <div class="rating" data-item="Kue Lapis"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Lupis</h3>
+        <p>Kue ketan dengan gula merah dan kelapa parut.</p>
+        <div class="rating" data-item="Kue Lupis"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Dadar Gulung</h3>
+        <p>Kue dadar isi kelapa parut dan gula merah.</p>
+        <div class="rating" data-item="Kue Dadar Gulung"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Bika Singkong</h3>
+        <p>Kue dari singkong dengan tekstur lembut dan manis.</p>
+        <div class="rating" data-item="Kue Bika Singkong"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Kembang Goyang</h3>
+        <p>Kue renyah berbentuk bunga khas Aceh.</p>
+        <div class="rating" data-item="Kue Kembang Goyang"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Putu</h3>
+        <p>Kue beras dengan gula merah yang dikukus dalam bambu kecil.</p>
+        <div class="rating" data-item="Kue Putu"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Kelepon</h3>
+        <p>Kue ketan isi gula merah dengan taburan kelapa parut.</p>
+        <div class="rating" data-item="Kue Kelepon"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Ku</h3>
+        <p>Kue berwarna-warni dengan isian kacang hijau.</p>
+        <div class="rating" data-item="Kue Ku"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Serabi Aceh</h3>
+        <p>Kue serabi dengan rasa manis dan gurih khas Aceh.</p>
+        <div class="rating" data-item="Kue Serabi Aceh"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Gelang</h3>
+        <p>Kue berbentuk gelang dengan rasa manis dan kenyal.</p>
+        <div class="rating" data-item="Kue Gelang"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Bantal</h3>
+        <p>Kue berlapis yang lembut dan manis.</p>
+        <div class="rating" data-item="Kue Bantal"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Bangkit Aceh</h3>
+        <p>Kue kering dengan aroma pandan dan rasa manis.</p>
+        <div class="rating" data-item="Kue Bangkit Aceh"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Bingka</h3>
+        <p>Kue basah dengan tekstur lembut dan rasa manis khas Aceh.</p>
+        <div class="rating" data-item="Kue Bingka"></div>
+      </div>
+      <div class="card">
+        <h3>Kue Semprong</h3>
+        <p>Kue tipis renyah berbentuk gulungan.</p>
+        <div class="rating" data-item="Kue Semprong"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tempat -->
+  <section id="tempat">
+    <h2>Tempat Kuliner Terbaik di Aceh</h2>
+    <div class="grid">
+      <!-- 15 tempat -->
+      <div class="card">
+        <h3>Tarok Café</h3>
+        <p>Café terbaik di Aceh dengan kopi Gayo asli dan suasana nyaman.</p>
+        <div class="rating" data-item="Tarok Café"></div>
+      </div>
+      <div class="card">
+        <h3>Kopi Solong</h3>
+        <p>Café legendaris dengan menu kopi Aceh otentik.</p>
+        <div class="rating" data-item="Kopi Solong"></div>
+      </div>
+      <div class="card">
+        <h3>Moorden Coffee</h3>
+        <p>Tempat ngopi kekinian dengan variasi kopi dan dessert.</p>
+        <div class="rating" data-item="Moorden Coffee"></div>
+      </div>
+      <div class="card">
+        <h3>Rumah Kopi Aceh</h3>
+        <p>Café tradisional dengan kopi Gayo terbaik.</p>
+        <div class="rating" data-item="Rumah Kopi Aceh"></div>
+      </div>
+      <div class="card">
+        <h3>Warung Kopi Peunayong</h3>
+        <p>Warung kopi sederhana yang populer di kalangan warga lokal.</p>
+        <div class="rating" data-item="Warung Kopi Peunayong"></div>
+      </div>
+      <div class="card">
+        <h3>Kopi Kak Pah</h3>
+        <p>Kopi tradisional Aceh dengan rasa khas dan pelayanan ramah.</p>
+        <div class="rating" data-item="Kopi Kak Pah"></div>
+      </div>
+      <div class="card">
+        <h3>Café Aceh</h3>
+        <p>Tempat ngopi dan nongkrong favorit di pusat kota Banda Aceh.</p>
+        <div class="rating" data-item="Café Aceh"></div>
+      </div>
+      <div class="card">
+        <h3>Café Seulawah</h3>
+        <p>Café modern dengan pilihan kopi dan makanan ringan.</p>
+        <div class="rating" data-item="Café Seulawah"></div>
+      </div>
+      <div class="card">
+        <h3>Café Kopi Ulee Kareng</h3>
+        <p>Tempat ngopi yang menyajikan kopi lokal dan pemandangan indah.</p>
+        <div class="rating" data-item="Café Kopi Ulee Kareng"></div>
+      </div>
+      <div class="card">
+        <h3>Warung Kopi Lamprit</h3>
+        <p>Warung kopi sederhana dengan kopi Aceh asli dan suasana santai.</p>
+        <div class="rating" data-item="Warung Kopi Lamprit"></div>
+      </div>
+      <div class="card">
+        <h3>Café Lhokseumawe</h3>
+        <p>Café populer di kota Lhokseumawe dengan menu lengkap.</p>
+        <div class="rating" data-item="Café Lhokseumawe"></div>
+      </div>
+      <div class="card">
+        <h3>Restoran Bandar Djakarta</h3>
+        <p>Restoran seafood segar dengan cita rasa khas Aceh.</p>
+        <div class="rating" data-item="Restoran Bandar Djakarta"></div>
+      </div>
+      <div class="card">
+        <h3>Warung Makan Lam Waju</h3>
+        <p>Warung makan khas Aceh dengan menu tradisional lengkap.</p>
+        <div class="rating" data-item="Warung Makan Lam Waju"></div>
+      </div>
+      <div class="card">
+        <h3>Café Kopi Gayo</h3>
+        <p>Café dengan fokus menyajikan kopi Gayo premium.</p>
+        <div class="rating" data-item="Café Kopi Gayo"></div>
+      </div>
+      <div class="card">
+        <h3>Warung Nasi Goreng Aceh</h3>
+        <p>Warung dengan nasi goreng khas Aceh yang pedas dan lezat.</p>
+        <div class="rating" data-item="Warung Nasi Goreng Aceh"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 Kuliner Aceh • Dibuat dengan ❤️ oleh ChatGPT
+</footer>
+
+<script>
+  // Rating bintang interaktif
+  document.querySelectorAll('.rating').forEach(ratingEl => {
+    const stars = [];
+    for (let i = 1; i <= 5; i++) {
+      const svgNS = "http://www.w3.org/2000/svg";
+      const star = document.createElementNS(svgNS, "svg");
+      star.setAttribute("viewBox", "0 0 24 24");
+      star.classList.add('star');
+      star.dataset.value = i;
+      star.innerHTML = `<path d="M12 17.27L18.18 21 16.54 13.97
+                          22 9.24 14.81 8.63 12 2 9.19 8.63
+                          2 9.24 7.46 13.97 5.82 21z"/>`;
+      ratingEl.appendChild(star);
+      stars.push(star);
+    }
+
+    let currentRating = 0;
+
+    function updateStars(rating) {
+      stars.forEach(star => {
+        star.classList.toggle('filled', star.dataset.value <= rating);
+      });
+    }
+
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        currentRating = star.dataset.value;
+        updateStars(currentRating);
+        alert(`Kamu memberi rating ${currentRating} bintang untuk ${ratingEl.dataset.item}`);
+      });
+      star.addEventListener('mouseover', () => {
+        updateStars(star.dataset.value);
+      });
+      star.addEventListener('mouseout', () => {
+        updateStars(currentRating);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
